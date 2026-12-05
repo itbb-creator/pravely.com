@@ -1,4 +1,4 @@
-import { copyFile, cp, mkdir, rm } from 'node:fs/promises';
+import { copyFile, mkdir, rm } from 'node:fs/promises';
 import { basename } from 'node:path';
 
 const root = new URL('../', import.meta.url);
@@ -28,7 +28,6 @@ const publicFiles = [
   'favicon.svg',
   'features.html',
   'index.html',
-  'onboarding.html',
   'privacy.html',
   'recovery.html',
   'recovery.js',
@@ -51,8 +50,5 @@ for (const name of [
 ]) {
   await copyFile(new URL(`images/${name}`, root), new URL(`images/${name}`, output));
 }
-
-await mkdir(new URL('assets/', output), { recursive: true });
-await cp(new URL('assets/onboarding/', root), new URL('assets/onboarding/', output), { recursive: true });
 
 console.log(`Built public site with ${publicFiles.length} top-level files and an explicit asset allowlist.`);

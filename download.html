@@ -106,7 +106,7 @@
           <h2>Start here</h2>
           <p class="sub">Start with your licensed workbook, use the Quick Start Guide for setup, and follow the walkthrough when you want a guided tour.</p>
           <div class="next-actions">
-            <a class="btn ghost" id="btn-video" href="./onboarding#video-player">Watch How-To Video/Quick Start Guide</a>
+            <a class="btn ghost" id="btn-video" href="https://app.pravely.com/">Open Getting started in Pravely</a>
           </div>
         </div>
         <p class="note">For security, file links expire within 15 minutes and this page rotates its private access code after each successful request. Bookmark the updated page after it finishes loading.</p>
@@ -189,7 +189,7 @@
               $('ready-product').textContent = data.productName;
               $('ready-file').textContent = data.fileName;
               var plan = productPlan(data);
-              $('btn-video').href = './onboarding?plan=' + encodeURIComponent(plan) + '#video-player';
+              $('btn-video').href = 'https://app.pravely.com/';
               var btn = $('btn-download');
               btn.href = data.downloadUrl;
               btn.removeAttribute('aria-disabled');

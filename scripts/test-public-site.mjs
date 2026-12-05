@@ -19,6 +19,7 @@ for (const forbidden of [
 
 assert.doesNotMatch(text, /"instagram"\s*:\s*"#"/i);
 assert.doesNotMatch(text, /"tiktok"\s*:\s*"#"/i);
+assert.doesNotMatch(text, /onboarding\.html|>Getting started</i);
 assert.match(text, /Feature availability/i);
 assert.match(text, /facebook\.com\/profile\.php\?id=61593162213256/i);
 assert.match(text, /instagram\.com\/pravelyofficial/i);
@@ -38,6 +39,7 @@ for (const page of publicPages.filter((name) => name.endsWith('.html'))) {
   const pageText = await readFile(new URL(page, output), 'utf8');
   assert.equal((pageText.match(/<footer class="pravely-site-footer">/g) ?? []).length, 1,
     `${page} must use exactly one shared footer`);
+  assert.match(pageText, /\.pravely-site-footer\{[^}]*font-size:14px!important;line-height:1\.5!important/, `${page} must use the shared footer typography`);
   assert.match(pageText, /pravely-logo-horizontal\.png/, `${page} must use the primary Pravely logo`);
   for (const social of ['Facebook', 'Instagram', 'TikTok']) {
     assert.match(pageText, new RegExp(`aria-label="${social}"`), `${page} must include the ${social} icon`);

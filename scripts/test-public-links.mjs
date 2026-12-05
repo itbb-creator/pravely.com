@@ -10,7 +10,6 @@ const knownRoutes = new Map([
   ['/', 'index.html'],
   ['/changelog', 'changelog.html'],
   ['/features', 'features.html'],
-  ['/onboarding', 'onboarding.html'],
   ['/account', 'account.html'],
 ]);
 const failures = [];

@@ -26,8 +26,13 @@
 
 [[redirects]]
   from = "/onboarding"
-  to = "/onboarding.html"
-  status = 200
+  to = "https://app.pravely.com/"
+  status = 302
+
+[[redirects]]
+  from = "/onboarding.html"
+  to = "https://app.pravely.com/"
+  status = 302
 
 [[redirects]]
   from = "/changelog"
@@ -113,11 +118,6 @@
 
 [[headers]]
   for = "/recovery.html"
-  [headers.values]
-    Cache-Control = "public, max-age=0, must-revalidate"
-
-[[headers]]
-  for = "/onboarding.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
